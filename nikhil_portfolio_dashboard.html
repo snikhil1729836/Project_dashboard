@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shakali Nikhil — DevOps Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050810;
+  --bg2: #0a0f1e;
+  --bg3: #0f1628;
+  --card: #111827;
+  --card2: #1a2236;
+  --border: rgba(99,179,255,0.12);
+  --blue: #3b82f6;
+  --cyan: #06b6d4;
+  --purple: #8b5cf6;
+  --green: #10b981;
+  --orange: #f59e0b;
+  --pink: #ec4899;
+  --red: #ef4444;
+  --text: #f1f5f9;
+  --muted: #64748b;
+  --accent: #63b3ff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+
+/* ── STAR BG ── */
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,3s) infinite var(--delay,0s)}
+@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.8}}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);background:rgba(5,8,16,0.8);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:60px}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.2rem;color:var(--accent)}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:var(--accent)}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1;padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-left{animation:fadeUp .8s ease both}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);border-radius:20px;padding:6px 16px;font-size:.8rem;color:var(--blue);margin-bottom:1.5rem}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+h1{font-family:'Syne',sans-serif;font-size:3.5rem;line-height:1.1;margin-bottom:1rem}
+h1 .name{background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{color:var(--muted);line-height:1.7;margin-bottom:2rem;font-size:1.05rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{padding:10px 24px;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--blue);color:#fff;border:none}
+.btn-primary:hover{background:#2563eb;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--accent);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);background:rgba(99,179,255,0.05)}
+
+/* avatar */
+.hero-right{display:flex;justify-content:center;animation:fadeUp .8s .2s ease both}
+.avatar-wrap{position:relative;width:280px;height:280px}
+.avatar-ring{position:absolute;inset:-16px;border-radius:50%;border:2px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,var(--blue),var(--purple),var(--cyan)) border-box;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar-ring2{position:absolute;inset:-32px;border-radius:50%;border:1px solid rgba(99,179,255,0.1);animation:spin 15s linear infinite reverse}
+.avatar-circle{width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,var(--blue) 0%,var(--purple) 100%);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:5rem;font-weight:800;color:#fff;position:relative;z-index:2;text-shadow:0 0 40px rgba(255,255,255,0.3)}
+.avatar-badge{position:absolute;bottom:10px;right:-10px;background:var(--green);color:#fff;border-radius:20px;padding:6px 14px;font-size:.75rem;font-weight:700;z-index:3;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* orbit dots */
+.orbit-dot{position:absolute;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;z-index:3}
+.od1{top:-10px;left:50%;transform:translateX(-50%);background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.4)}
+.od2{right:-20px;top:50%;transform:translateY(-50%);background:rgba(139,92,246,0.2);border:1px solid rgba(139,92,246,0.4)}
+.od3{bottom:-10px;left:50%;transform:translateX(-50%);background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.4)}
+
+/* stats row */
+.stats-row{display:flex;gap:2rem;margin-top:2.5rem}
+.stat-item{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:.75rem;color:var(--muted);margin-top:2px}
+
+/* ── SECTION TITLES ── */
+.sec-title{font-family:'Syne',sans-serif;font-size:2.2rem;margin-bottom:.5rem}
+.sec-title span{background:linear-gradient(135deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sec-sub{color:var(--muted);margin-bottom:3rem;font-size:.95rem}
+
+/* ── JOURNEY MAP (Rapido style) ── */
+#journey{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.journey-road{position:relative;max-width:700px;margin:0 auto}
+.road-line{position:absolute;left:50%;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--blue),var(--purple),var(--cyan));transform:translateX(-50%);border-radius:2px}
+.road-line-progress{position:absolute;left:50%;top:0;width:3px;background:linear-gradient(180deg,var(--green),var(--cyan));transform:translateX(-50%);border-radius:2px;height:0;transition:height 1.5s ease}
+.journey-stop{display:flex;gap:2rem;align-items:flex-start;margin-bottom:3rem;opacity:0;transform:translateY(30px);transition:all .6s ease}
+.journey-stop.visible{opacity:1;transform:translateY(0)}
+.journey-stop:nth-child(odd){flex-direction:row}
+.journey-stop:nth-child(even){flex-direction:row-reverse}
+.stop-content{flex:1;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;position:relative}
+.stop-content::after{content:'';position:absolute;top:20px;width:20px;height:2px;background:var(--border)}
+.journey-stop:nth-child(odd) .stop-content::after{right:-20px}
+.journey-stop:nth-child(even) .stop-content::after{left:-20px}
+.stop-icon-wrap{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:60px;padding-top:10px;position:relative}
+.stop-icon{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;z-index:2;position:relative;border:3px solid var(--bg)}
+.stop-icon.completed{box-shadow:0 0 20px rgba(16,185,129,0.4)}
+.stop-icon.current{animation:glowPulse 2s infinite}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 10px rgba(59,130,246,0.4)}50%{box-shadow:0 0 30px rgba(59,130,246,0.8)}}
+.stop-badge{display:inline-block;font-size:.7rem;padding:3px 10px;border-radius:20px;margin-bottom:.5rem;font-weight:600}
+.stop-title{font-family:'Syne',sans-serif;font-size:1.1rem;margin-bottom:.3rem}
+.stop-detail{font-size:.85rem;color:var(--muted);line-height:1.6}
+.stop-year{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);margin-top:.5rem}
+.rapido-label{font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:4px;margin-top:.5rem}
+
+/* ── TECH STACK ── */
+#techstack{background:var(--bg2)}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem}
+.tech-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;transition:all .3s;cursor:default}
+.tech-card:hover{border-color:var(--accent);transform:translateY(-4px);background:var(--card2)}
+.tech-icon{font-size:2rem;margin-bottom:.5rem}
+.tech-name{font-size:.85rem;font-weight:600;margin-bottom:.2rem}
+.tech-level{height:3px;border-radius:2px;background:var(--bg3);margin-top:.5rem;overflow:hidden}
+.tech-level-fill{height:100%;border-radius:2px;width:0;transition:width 1.2s ease}
+
+/* ── ARCHITECTURE ── */
+#architecture{background:var(--bg)}
+.arch-diagram{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;overflow-x:auto}
+.arch-flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center}
+.arch-node{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;text-align:center;min-width:130px;position:relative;transition:all .3s}
+.arch-node:hover{border-color:var(--accent);transform:scale(1.05)}
+.arch-node .node-icon{font-size:1.8rem;margin-bottom:.3rem}
+.arch-node .node-label{font-size:.75rem;font-weight:600;color:var(--text)}
+.arch-node .node-sub{font-size:.65rem;color:var(--muted);margin-top:2px;font-family:'JetBrains Mono',monospace}
+.arch-arrow{font-size:1.5rem;color:var(--accent);padding:0 .5rem;flex-shrink:0;animation:arrowPulse 1.5s infinite}
+@keyframes arrowPulse{0%,100%{opacity:.4;transform:translateX(0)}50%{opacity:1;transform:translateX(4px)}}
+.arch-arrow-down{font-size:1.5rem;color:var(--accent);text-align:center;animation:arrowPulse 1.5s infinite;display:block;width:100%;margin:.5rem 0}
+.arch-row{display:flex;align-items:center;justify-content:center;gap:0;width:100%;margin:.5rem 0;flex-wrap:wrap}
+.arch-node.highlight{border-color:var(--cyan);box-shadow:0 0 20px rgba(6,182,212,0.2)}
+
+/* stages */
+.stages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.stage-card{background:var(--card2);border-radius:12px;padding:1.2rem;border-left:3px solid var(--green);position:relative;overflow:hidden}
+.stage-card::before{content:'';position:absolute;top:0;right:0;width:60px;height:60px;border-radius:0 12px 0 60px;background:rgba(16,185,129,0.05)}
+.stage-num{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--green);margin-bottom:.3rem}
+.stage-name{font-weight:700;font-size:.9rem;margin-bottom:.3rem}
+.stage-time{font-size:.75rem;color:var(--muted)}
+.stage-status{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;color:var(--green);margin-top:.4rem}
+
+/* ── PROJECT JOURNEY STEPS ── */
+#project{background:var(--bg2)}
+.steps-container{position:relative}
+.step-item{display:grid;grid-template-columns:60px 1fr;gap:1.5rem;margin-bottom:1.5rem;opacity:0;transform:translateX(-20px);transition:all .5s ease}
+.step-item.visible{opacity:1;transform:translateX(0)}
+.step-left{display:flex;flex-direction:column;align-items:center}
+.step-num{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;flex-shrink:0}
+.step-line{flex:1;width:2px;background:var(--border);margin-top:8px;min-height:20px}
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;cursor:pointer;transition:all .3s}
+.step-card:hover{border-color:var(--accent)}
+.step-card.expanded{border-color:var(--blue);background:var(--card2)}
+.step-header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.step-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700}
+.step-toggle{color:var(--muted);font-size:1.2rem;transition:transform .3s;flex-shrink:0}
+.step-card.expanded .step-toggle{transform:rotate(180deg);color:var(--accent)}
+.step-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.step-card.expanded .step-body{max-height:800px}
+.step-content{padding-top:1rem;font-size:.9rem;color:var(--muted);line-height:1.7}
+.step-content p{margin-bottom:.8rem}
+.step-content code{background:var(--bg3);color:var(--cyan);padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.8rem}
+.error-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:8px 12px;font-size:.82rem;color:#fca5a5;margin:.5rem 0}
+.fix-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:8px 12px;font-size:.82rem;color:#6ee7b7;margin:.5rem 0}
+.screenshot-slot{background:var(--bg3);border:1px dashed var(--border);border-radius:10px;padding:1.5rem;text-align:center;font-size:.8rem;color:var(--muted);margin:.8rem 0;border-style:dashed}
+.screenshot-slot span{display:block;font-size:.7rem;margin-top:.3rem;color:var(--blue)}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.tag{font-size:.7rem;padding:4px 10px;border-radius:20px;font-weight:600}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.skill-group{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem}
+.skill-group-title{font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.skill-row{margin-bottom:.8rem}
+.skill-info{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.3rem}
+.skill-bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.skill-fill{height:100%;border-radius:3px;width:0;transition:width 1.2s ease}
+
+/* ── LIVE APP ── */
+#liveapp{background:var(--bg2)}
+.app-preview{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.browser-bar{background:var(--bg3);padding:10px 16px;display:flex;align-items:center;gap:8px}
+.browser-dot{width:12px;height:12px;border-radius:50%}
+.browser-url{background:var(--card2);border-radius:6px;padding:4px 12px;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);flex:1;margin:0 1rem}
+.quiz-demo{padding:2rem;text-align:center}
+.quiz-topic{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;align-items:center;gap:1rem;max-width:400px;margin:0 auto 1.5rem}
+.quiz-topic input{background:transparent;border:none;color:var(--text);font-family:inherit;font-size:1rem;flex:1;outline:none}
+.quiz-questions{display:grid;gap:.8rem;max-width:500px;margin:0 auto}
+.quiz-q{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:left}
+.quiz-q .q-text{font-size:.9rem;margin-bottom:.7rem;color:var(--text)}
+.q-options{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.q-opt{padding:6px 12px;border-radius:6px;font-size:.8rem;border:1px solid var(--border);cursor:pointer;transition:all .2s;background:transparent;color:var(--text)}
+.q-opt.correct{background:rgba(16,185,129,0.2);border-color:var(--green);color:#6ee7b7}
+.q-opt.wrong{background:rgba(239,68,68,0.2);border-color:var(--red);color:#fca5a5}
+.q-opt:hover:not(.correct):not(.wrong){background:var(--card);border-color:var(--accent)}
+
+/* ── SUMMARY ── */
+#summary{background:var(--bg)}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.summary-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;text-align:center;transition:all .3s}
+.summary-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.summary-icon{font-size:2.5rem;margin-bottom:.8rem}
+.summary-val{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;margin-bottom:.3rem}
+.summary-key{font-size:.8rem;color:var(--muted)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:.85rem;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none}
+
+/* ── ANIMS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--card2);border-radius:3px}
+
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-right{display:none}
+  h1{font-size:2.2rem}
+  .stages-grid{grid-template-columns:1fr 1fr}
+  .arch-flow{flex-direction:column}
+  .journey-stop{flex-direction:column!important;align-items:center}
+  .stop-content::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<div class="stars" id="stars"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SN.portfolio</div>
+  <div class="nav-links">
+    <a onclick="scrollTo('hero')">Home</a>
+    <a onclick="scrollTo('journey')">Journey</a>
+    <a onclick="scrollTo('techstack')">Stack</a>
+    <a onclick="scrollTo('architecture')">Architecture</a>
+    <a onclick="scrollTo('project')">Project</a>
+    <a onclick="scrollTo('liveapp')">Live App</a>
+    <a onclick="scrollTo('summary')">Summary</a>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+<div class="container">
+<div class="hero-inner">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      Available for opportunities
+    </div>
+    <h1>
+      Hi, I'm<br>
+      <span class="name">Shakali Nikhil</span>
+    </h1>
+    <p class="hero-sub">
+      Intern @ Cognizant Technology Solutions · Age 23<br>
+      CSE Graduate 2026 · SNIST, Hyderabad<br>
+      Deployed React apps to <strong style="color:var(--cyan)">Azure Kubernetes Service</strong> via CI/CD pipelines 🚀
+    </p>
+    <div class="hero-cta">
+      <a href="https://github.com/snikhil1729836" target="_blank" class="btn btn-primary">⚡ GitHub</a>
+      <a href="https://www.linkedin.com/in/nikhil-shakali-28b801329/" target="_blank" class="btn btn-primary" style="background:var(--purple)">💼 LinkedIn</a>
+      <a href="http://68.210.105.221" target="_blank" class="btn btn-ghost">🌐 Live App</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">Pipeline Stages</div></div>
+      <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">K8s Pods</div></div>
+      <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Pipeline Pass</div></div>
+      <div class="stat-item"><div class="stat-num">80%</div><div class="stat-label">Quiz Score</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar-ring2"></div>
+      <div class="avatar-circle">SN</div>
+      <div class="avatar-badge">✅ AKS Live</div>
+      <div class="orbit-dot od1">☁️</div>
+      <div class="orbit-dot od2">⚙️</div>
+      <div class="orbit-dot od3">🐳</div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- ══════════ JOURNEY (Rapido Map) ══════════ -->
+<section id="journey">
+<div class="container">
+  <div class="sec-title">🗺️ My <span>Journey</span></div>
+  <p class="sec-sub">From Telangana to Hyderabad to Chennai — Tracked like a Rapido ride 🛵</p>
+  <div class="journey-road">
+    <div class="road-line"></div>
+    <div class="road-line-progress" id="roadProgress"></div>
+
+    <!-- Stop 1 -->
+    <div class="journey-stop" id="js1">
+      <div class="stop-content" style="border-left:3px solid var(--green)">
+        <span class="stop-badge" style="background:rgba(16,185,129,0.1);color:var(--green)">📍 Origin</span>
+        <div class="stop-title">Born & Raised — Hyderabad, Telangana</div>
+        <div class="stop-detail">Grew up in Hyderabad — the City of Pearls 🤍 The tech capital of India shaped my curiosity for computers from an early age.</div>
+        <div class="stop-year">📅 2001 — 2022</div>
+        <div class="rapido-label">🛵 Pickup Point</div>
+      </div>
+      <div class="stop-icon-wrap">
+        <div class="stop-icon completed" style="background:rgba(16,185,129,0.2);color:var(--green);font-size:1.6rem">🏠</div>
+      </div>
+      <div class="stop-content" style="border-right:3px solid var(--green)">
+        <span class="stop-badge" style="background:rgba(16,185,129,0.1);color:var(--green)">🎓 Education Begins</span>
+        <div class="stop-title">B.Tech CSE @ SNIST, Hyderabad</div>
+        <div class="stop-detail">Sreenidhi Institute of Science & Technology. Dove deep into Computer Science — DSA, OS, Networks, Cloud fundamentals. The foundation of everything.</div>
+        <div class="stop-year">📅 2022 — 2026</div>
+        <div class="rapido-label">🛵 En Route...</div>
+      </div>
+    </div>
+
+    <!-- Stop 2 -->
+    <div class="journey-stop" id="js2">
+      <div class="stop-content" style="border-right:3px solid var(--blue)">
+        <span class="stop-badge" style="background:rgba(59,130,246,0.1);color:var(--blue)">💡 Skill Up</span>
+        <div class="stop-title">Discovered DevOps & Cloud</div>
+        <div class="stop-detail">Learned Docker, Kubernetes, CI/CD pipelines, Azure — bridging code and infrastructure. Fell in love with automation and cloud-native technologies.</div>
+        <div class="stop-year">📅 2024</div>
+        <div class="rapido-label">🛵 Speed Boost!</div>
+      </div>
+      <div class="stop-icon-wrap">
+        <div class="stop-icon completed" style="background:rgba(59,130,246,0.2);color:var(--blue);font-size:1.6rem">⚙️</div>
+      </div>
+      <div class="stop-content" style="border-left:3px solid var(--blue)">
+        <span class="stop-badge" style="background:rgba(59,130,246,0.1);color:var(--blue)">🐳 Docker Mastery</span>
+        <div class="stop-title">Containerization & Kubernetes</div>
+        <div class="stop-detail">Mastered multi-stage Docker builds, reducing image size from ~400MB to ~25MB. Learned Kubernetes deployments, services, pods, and RBAC.</div>
+        <div class="stop-year">📅 2024 — 2025</div>
+        <div class="rapido-label">🛵 Highway Mode 🚀</div>
+      </div>
+    </div>
+
+    <!-- Stop 3 -->
+    <div class="journey-stop" id="js3">
+      <div class="stop-content" style="border-left:3px solid var(--purple)">
+        <span class="stop-badge" style="background:rgba(139,92,246,0.1);color:var(--purple)">✈️ New City</span>
+        <div class="stop-title">Internship @ Cognizant, Chennai</div>
+        <div class="stop-detail">Moved to Chennai for internship at Cognizant Technology Solutions (Employee ID: 2473993). A new chapter — real-world enterprise DevOps experience begins!</div>
+        <div class="stop-year">📅 2025 — Present</div>
+        <div class="rapido-label">🛵 Destination Reached!</div>
+      </div>
+      <div class="stop-icon-wrap">
+        <div class="stop-icon current" style="background:rgba(139,92,246,0.2);color:var(--purple);font-size:1.6rem">🏢</div>
+      </div>
+      <div class="stop-content" style="border-right:3px solid var(--purple)">
+        <span class="stop-badge" style="background:rgba(139,92,246,0.1);color:var(--purple)">🎯 Milestone</span>
+        <div class="stop-title">Deployed React App to AKS!</div>
+        <div class="stop-detail">Successfully deployed a full React Quiz App to Azure Kubernetes Service using Azure DevOps CI/CD pipeline — all 4 stages green, app live at 68.210.105.221.</div>
+        <div class="stop-year">📅 May 4, 2026</div>
+        <div class="rapido-label">⭐ 5-Star Ride!</div>
+      </div>
+    </div>
+
+    <!-- Final Stop -->
+    <div class="journey-stop" id="js4">
+      <div class="stop-content" style="border-left:3px solid var(--orange);border-right:3px solid var(--orange);grid-column:1/-1;max-width:400px;margin:0 auto;text-align:center">
+        <span class="stop-badge" style="background:rgba(245,158,11,0.1);color:var(--orange)">🚀 Next Stop</span>
+        <div class="stop-title">Full-Time DevOps / Cloud Engineer</div>
+        <div class="stop-detail">Targeting roles in DevOps, Cloud Engineering, and SRE. Ready to build, automate, and scale real-world systems.</div>
+        <div class="stop-year">📅 2026 →</div>
+        <div class="rapido-label" style="justify-content:center">🛵 Your ride is on the way! 🔥</div>
+      </div>
+      <div class="stop-icon-wrap" style="position:absolute;left:50%;transform:translateX(-50%)">
+        <div class="stop-icon" style="background:rgba(245,158,11,0.2);color:var(--orange);font-size:1.6rem">🌟</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ══════════ TECH STACK ══════════ -->
+<section id="techstack">
+<div class="container">
+  <div class="sec-title">🧰 Tech <span>Stack</span></div>
+  <p class="sec-sub">Tools & technologies I used in this project</p>
+  <div class="tech-grid">
+    <div class="tech-card" data-level="85"><div class="tech-icon">⚛️</div><div class="tech-name">React.js 18</div><div class="tech-level"><div class="tech-level-fill" style="background:linear-gradient(90deg,var(--blue),var(--cyan))"></div></div></div>
+    <div class="tech-card" data-level="90"><div class="tech-icon">🐳</div><div class="tech-name">Docker</div><div class="tech-level"><div class="tech-level-fill" style="background:linear-gradient(90deg,var(--blue),#00d2ff)"></div></div></div>
+    <div class="tech-card" data-level="80"><div class="tech-icon">☸️</div><div class="tech-name">Kubernetes</div><div class="tech-level"><div class="tech-level-fill" style="background:linear-gradient(90deg,var(--blue),var(--purple))"></div></div></div>
+    <div class="tech-card" data-level="85"><div class="tech-icon">☁️</div><div class="tech-name">Azure AKS</div><div class="tech-level"><div class="tech-level-fill" style="background:linear-gradient(90deg,#0089d6,var(--cyan))"></div></div></div>
+    <div class="tech-card" data-level="80"><div class="tech-icon">🔐</div><div class="tech-name">Azure ACR</div><div class="tech-level"><div class="tech-level-fill" style="background:linear-gradient(90deg,#0089d6,var(--blue))"></div></div></div>
+    <div class="tech-card" data-level="88"><div class="tech-icon">🔄</div><div class="tech-name">Azure DevOps</div><div class="tech-level"><div class="tech-level-fill" style="background:linear-gradient(90deg,var(--purple),var(--pink))"></div></div></div>
+    <div class="tech-card" data-level="75"><div class="tech-icon">📝</div><div class="tech-name">YAML Pipelines</div><div class="tech-level"><div class="tech-level-fill" style="background:linear-gradient(90deg,var(--orange),var(--pink))"></div></div></div>
+    <div class="tech-card" data-level="82"><div class="tech-icon">🐱</div><div class="tech-name">Git / GitHub</div><div class="tech-level"><div class="tech-level-fill" style="background:linear-gradient(90deg,#333,#666)"></div></div></div>
+    <div class="tech-card" data-level="70"><div class="tech-icon">🟩</div><div class="tech-name">Node.js</div><div class="tech-level"><div class="tech-level-fill" style="background:linear-gradient(90deg,var(--green),#00d68f)"></div></div></div>
+    <div class="tech-card" data-level="78"><div class="tech-icon">🌐</div><div class="tech-name">Nginx</div><div class="tech-level"><div class="tech-level-fill" style="background:linear-gradient(90deg,var(--green),var(--cyan))"></div></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ ARCHITECTURE ══════════ -->
+<section id="architecture">
+<div class="container">
+  <div class="sec-title">🏗️ <span>Architecture</span> Diagram</div>
+  <p class="sec-sub">End-to-end CI/CD flow — from git push to live app on AKS</p>
+  <div class="arch-diagram">
+    <div class="arch-row">
+      <div class="arch-node" style="border-color:rgba(245,158,11,0.4)">
+        <div class="node-icon">👨‍💻</div>
+        <div class="node-label">Developer</div>
+        <div class="node-sub">git push</div>
+      </div>
+      <span class="arch-arrow">→</span>
+      <div class="arch-node" style="border-color:rgba(99,179,255,0.4)">
+        <div class="node-icon">📦</div>
+        <div class="node-label">Azure Repos</div>
+        <div class="node-sub">developer branch</div>
+      </div>
+      <span class="arch-arrow">→</span>
+      <div class="arch-node" style="border-color:rgba(139,92,246,0.4)">
+        <div class="node-icon">🔀</div>
+        <div class="node-label">Pull Request</div>
+        <div class="node-sub">developer → main</div>
+      </div>
+      <span class="arch-arrow">→</span>
+      <div class="arch-node highlight">
+        <div class="node-icon">🔄</div>
+        <div class="node-label">Azure Pipeline</div>
+        <div class="node-sub">YAML triggered</div>
+      </div>
+    </div>
+    <div style="text-align:center;color:var(--accent);font-size:1.5rem;margin:.5rem 0;animation:arrowPulse 1.5s infinite">↓</div>
+    <div class="arch-row">
+      <div class="arch-node" style="border-color:rgba(16,185,129,0.4)">
+        <div class="node-icon">🔨</div>
+        <div class="node-label">Stage 1: Build</div>
+        <div class="node-sub">npm install + build</div>
+      </div>
+      <span class="arch-arrow">→</span>
+      <div class="arch-node" style="border-color:rgba(16,185,129,0.4)">
+        <div class="node-icon">🧪</div>
+        <div class="node-label">Stage 2: Test</div>
+        <div class="node-sub">CI=true npm test</div>
+      </div>
+      <span class="arch-arrow">→</span>
+      <div class="arch-node" style="border-color:rgba(59,130,246,0.4)">
+        <div class="node-icon">🐳</div>
+        <div class="node-label">Stage 3: Docker</div>
+        <div class="node-sub">build & push ACR</div>
+      </div>
+      <span class="arch-arrow">→</span>
+      <div class="arch-node" style="border-color:rgba(6,182,212,0.4)">
+        <div class="node-icon">🚀</div>
+        <div class="node-label">Stage 4: Deploy</div>
+        <div class="node-sub">K8s manifests apply</div>
+      </div>
+    </div>
+    <div style="text-align:center;color:var(--accent);font-size:1.5rem;margin:.5rem 0;animation:arrowPulse 1.5s infinite">↓</div>
+    <div class="arch-row">
+      <div class="arch-node" style="border-color:rgba(139,92,246,0.4)">
+        <div class="node-icon">🔐</div>
+        <div class="node-label">ACR</div>
+        <div class="node-sub">devopsacr9271.azurecr.io</div>
+      </div>
+      <span class="arch-arrow">→</span>
+      <div class="arch-node highlight" style="border-color:rgba(6,182,212,0.5)">
+        <div class="node-icon">☸️</div>
+        <div class="node-label">AKS Cluster</div>
+        <div class="node-sub">v1.34.4 · 2 pods</div>
+      </div>
+      <span class="arch-arrow">→</span>
+      <div class="arch-node" style="border-color:rgba(16,185,129,0.4)">
+        <div class="node-icon">⚖️</div>
+        <div class="node-label">LoadBalancer</div>
+        <div class="node-sub">68.210.105.221:80</div>
+      </div>
+      <span class="arch-arrow">→</span>
+      <div class="arch-node" style="border-color:rgba(245,158,11,0.4)">
+        <div class="node-icon">🌐</div>
+        <div class="node-label">Browser</div>
+        <div class="node-sub">AI Quiz App Live!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pipeline stages detail -->
+  <div class="stages-grid" style="margin-top:2rem">
+    <div class="stage-card">
+      <div class="stage-num">STAGE 01</div>
+      <div class="stage-name">Build React</div>
+      <div class="stage-time">⏱ 4m 44s</div>
+      <div class="stage-status">✅ Passed</div>
+    </div>
+    <div class="stage-card" style="border-left-color:var(--cyan)">
+      <div class="stage-num">STAGE 02</div>
+      <div class="stage-name">Test App</div>
+      <div class="stage-time">⏱ 1m 30s</div>
+      <div class="stage-status">✅ Passed</div>
+    </div>
+    <div class="stage-card" style="border-left-color:var(--blue)">
+      <div class="stage-num">STAGE 03</div>
+      <div class="stage-name">Push Docker</div>
+      <div class="stage-time">⏱ 1m 59s</div>
+      <div class="stage-status">✅ Passed</div>
+    </div>
+    <div class="stage-card" style="border-left-color:var(--purple)">
+      <div class="stage-num">STAGE 04</div>
+      <div class="stage-name">Deploy AKS</div>
+      <div class="stage-time">⏱ 30s</div>
+      <div class="stage-status">✅ Passed</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ PROJECT JOURNEY (Steps) ══════════ -->
+<section id="project">
+<div class="container">
+  <div class="sec-title">📋 Project <span>Walkthrough</span></div>
+  <p class="sec-sub">Click each step to expand — includes errors faced & fixes applied 🔧</p>
+  <div class="steps-container" id="stepsContainer">
+
+    <!-- Step 1 -->
+    <div class="step-item" data-step="1">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.3)">01</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div>
+            <div class="step-title">☸️ Create Azure Kubernetes Service (AKS)</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">Azure Portal → AKS Cluster → Austria East · v1.34.4</div>
+          </div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <p>AKS is a managed Kubernetes platform — Azure handles the control plane for free, you only pay for worker VMs.</p>
+            <p><strong style="color:var(--text)">Settings Used:</strong> Cluster: <code>AKS</code> · Region: <code>Austria East</code> · Version: <code>1.34.4</code> · Tier: <code>Free</code> · Node: <code>Standard D2s v3 (2 vCPU, 8 GiB)</code></p>
+            <div class="screenshot-slot">📸 Screenshot: AKS Portal — Searching Kubernetes services<span>[ Upload your AKS creation screenshot here ]</span></div>
+            <div class="screenshot-slot">📸 Screenshot: AKS Cluster Overview — Status: Running<span>[ Upload AKS running status screenshot ]</span></div>
+            <div class="tag-row">
+              <span class="tag" style="background:rgba(16,185,129,0.1);color:var(--green)">✅ Cluster Running</span>
+              <span class="tag" style="background:rgba(59,130,246,0.1);color:var(--blue)">v1.34.4</span>
+              <span class="tag" style="background:rgba(245,158,11,0.1);color:var(--orange)">Austria East</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-item" data-step="2">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(59,130,246,0.15);color:var(--blue);border:1px solid rgba(59,130,246,0.3)">02</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div>
+            <div class="step-title">🔐 Create ACR & Attach to AKS</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">devopsacr9271.azurecr.io · AcrPull role on AKS managed identity</div>
+          </div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <p>ACR is a private Docker registry on Azure. Attaching it to AKS grants <code>AcrPull</code> role to AKS managed identity — no imagePullSecrets needed.</p>
+            <p><strong style="color:var(--text)">Settings:</strong> Registry: <code>Devopsacr9271</code> · Login: <code>devopsacr9271.azurecr.io</code> · SKU: <code>Basic</code> · Location: <code>Austria East</code></p>
+            <div class="screenshot-slot">📸 Screenshot: ACR Creation in Azure Portal<span>[ Upload ACR creation screenshot ]</span></div>
+            <div class="screenshot-slot">📸 Screenshot: AKS Integrations — ACR Attached<span>[ Upload AKS+ACR attachment screenshot ]</span></div>
+            <div class="tag-row">
+              <span class="tag" style="background:rgba(59,130,246,0.1);color:var(--blue)">✅ ACR Created</span>
+              <span class="tag" style="background:rgba(16,185,129,0.1);color:var(--green)">AcrPull Assigned</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-item" data-step="3">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(139,92,246,0.15);color:var(--purple);border:1px solid rgba(139,92,246,0.3)">03</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div>
+            <div class="step-title">🔧 Azure DevOps Project & Repo Setup</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">Org: 22311a05l4 · Project: React--Quiz-App · 11 files committed</div>
+          </div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <p>Created private Azure DevOps project under org <code>22311a05l4</code>. Pushed all project files including <code>Dockerfile</code>, <code>azure-pipelines.yml</code>, and Kubernetes manifests.</p>
+            <p><strong style="color:var(--text)">Key files:</strong> <code>Dockerfile</code> · <code>azure-pipelines.yml</code> · <code>kubernetes/deployment.yaml</code> · <code>kubernetes/service.yaml</code> · <code>src/App.js</code></p>
+            <div class="screenshot-slot">📸 Screenshot: Azure DevOps Project Created<span>[ Upload project creation screenshot ]</span></div>
+            <div class="screenshot-slot">📸 Screenshot: Azure Repos — All files present<span>[ Upload Repos files screenshot ]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-item" data-step="4">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(6,182,212,0.15);color:var(--cyan);border:1px solid rgba(6,182,212,0.3)">04</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div>
+            <div class="step-title">🔑 Service Connections (acr-conn, aks-conn, az-conn)</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">Critical: cluster-admin must be ON in aks-conn</div>
+          </div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <p>3 service connections securely store Azure credentials in Azure DevOps — no hardcoded secrets in pipeline YAML.</p>
+            <div class="error-badge">🔴 Error Faced: Stage 4 failed — "Forbidden: cannot get deployments in namespace default"</div>
+            <div class="screenshot-slot">📸 Screenshot: Error — Forbidden cannot get deployments<span>[ Upload the Forbidden error screenshot ]</span></div>
+            <div class="fix-badge">✅ Fix: Enabled "Use cluster admin credentials" in aks-conn settings</div>
+            <div class="screenshot-slot">📸 Screenshot: Service Connections — all 3 verified<span>[ Upload service connections screenshot ]</span></div>
+            <div class="tag-row">
+              <span class="tag" style="background:rgba(239,68,68,0.1);color:#fca5a5">acr-conn · aks-conn · az-conn</span>
+              <span class="tag" style="background:rgba(16,185,129,0.1);color:var(--green)">cluster-admin: ON ✅</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-item" data-step="5">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(245,158,11,0.15);color:var(--orange);border:1px solid rgba(245,158,11,0.3)">05</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div>
+            <div class="step-title">🌿 Branch Strategy + Policies</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">main (protected) + developer · Squash merge · PR Validation required</div>
+          </div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <p>Two-branch strategy: <code>main</code> is protected production branch, <code>developer</code> is active feature branch. No direct pushes to main allowed.</p>
+            <p><strong style="color:var(--text)">Policies on main:</strong> Min 1 reviewer · Squash merge only · PR Validation build (required) · Auto-reviewer assigned</p>
+            <div class="error-badge">🔴 Error Faced: git push to main rejected — "Protected branch policy violation"</div>
+            <div class="fix-badge">✅ Fix: Created PR from developer → main. Policy is working correctly!</div>
+            <div class="screenshot-slot">📸 Screenshot: Branch Policies configured<span>[ Upload branch policies screenshot ]</span></div>
+            <div class="screenshot-slot">📸 Screenshot: developer branch — 3 ahead of main<span>[ Upload branches view screenshot ]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="step-item" data-step="6">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(236,72,153,0.15);color:var(--pink);border:1px solid rgba(236,72,153,0.3)">06</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div>
+            <div class="step-title">🔀 Pull Request — developer → main</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">All 3 checks passed · Squash merged · Pipeline auto-triggered</div>
+          </div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <p>PR #6 "changed acr name" — developer to main. All 3 required checks passed automatically.</p>
+            <p>✅ PR Validation build passed &nbsp; ✅ Reviewer approved &nbsp; ✅ No merge conflicts</p>
+            <div class="screenshot-slot">📸 Screenshot: PR #6 — All 3 checks passed<span>[ Upload PR checks screenshot ]</span></div>
+            <div class="screenshot-slot">📸 Screenshot: PR completed — squash merge done<span>[ Upload PR merged screenshot ]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 7 -->
+    <div class="step-item" data-step="7">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.3)">07</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div>
+            <div class="step-title">🚀 Pipeline Execution — All 4 Stages Green!</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">Run #20260504.3 · Build ✅ Test ✅ Docker ✅ Deploy ✅</div>
+          </div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <p>Pipeline triggered automatically on merge to main. microsoft-hosted <code>ubuntu-latest</code> agent ran all 4 stages sequentially.</p>
+            <div class="error-badge">🔴 Error: npm error — Missing script "test" in package.json</div>
+            <div class="fix-badge">✅ Fix: Added <code>"test": "react-scripts test"</code> to package.json</div>
+            <div class="error-badge">🔴 Error: NodeTool@0 deprecated warnings in pipeline logs</div>
+            <div class="fix-badge">✅ Fix: Changed to <code>UseNode@1</code> in Build and Test stages</div>
+            <div class="screenshot-slot">📸 Screenshot: Pipeline Run — All 4 stages green<span>[ Upload pipeline run screenshot ]</span></div>
+            <div class="screenshot-slot">📸 Screenshot: Stage logs — Build 4m44s, Test 1m30s, Docker 1m59s, Deploy 30s<span>[ Upload stage timing screenshot ]</span></div>
+            <div class="tag-row">
+              <span class="tag" style="background:rgba(16,185,129,0.1);color:var(--green)">Build: 4m 44s</span>
+              <span class="tag" style="background:rgba(16,185,129,0.1);color:var(--green)">Test: 1m 30s</span>
+              <span class="tag" style="background:rgba(16,185,129,0.1);color:var(--green)">Docker: 1m 59s</span>
+              <span class="tag" style="background:rgba(16,185,129,0.1);color:var(--green)">Deploy: 30s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 8 -->
+    <div class="step-item" data-step="8">
+      <div class="step-left">
+        <div class="step-num" style="background:rgba(59,130,246,0.15);color:var(--blue);border:1px solid rgba(59,130,246,0.3)">08</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div>
+            <div class="step-title">✅ Verification — kubectl Commands</div>
+            <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">2 pods Running · LoadBalancer: 68.210.105.221 · 0 restarts</div>
+          </div>
+          <div class="step-toggle">▼</div>
+        </div>
+        <div class="step-body">
+          <div class="step-content">
+            <p>Verified deployment using <code>kubectl</code> commands in Azure Cloud Shell.</p>
+            <p><code>kubectl get nodes</code> → <strong style="color:var(--green)">Ready</strong> · v1.34.4</p>
+            <p><code>kubectl get svc</code> → <strong style="color:var(--green)">LoadBalancer</strong> · External IP: <code>68.210.105.221</code></p>
+            <p><code>kubectl get pods</code> → 2 pods <strong style="color:var(--green)">Running</strong> · Restarts: 0</p>
+            <div class="screenshot-slot">📸 Screenshot: Cloud Shell — kubectl get nodes + svc + pods<span>[ Upload kubectl verification screenshot ]</span></div>
+            <div class="tag-row">
+              <span class="tag" style="background:rgba(16,185,129,0.1);color:var(--green)">2 Pods Running</span>
+              <span class="tag" style="background:rgba(59,130,246,0.1);color:var(--blue)">0 Restarts</span>
+              <span class="tag" style="background:rgba(245,158,11,0.1);color:var(--orange)">68.210.105.221</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ══════════ SKILLS ══════════ -->
+<section id="skills" style="background:var(--bg2)">
+<div class="container">
+  <div class="sec-title">💪 My <span>Skills</span></div>
+  <p class="sec-sub">Technical proficiency across Cloud, DevOps, and Development</p>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">☁️ Cloud & DevOps</div>
+      <div class="skill-row"><div class="skill-info"><span>Azure DevOps</span><span style="color:var(--cyan)">88%</span></div><div class="skill-bar"><div class="skill-fill" data-w="88" style="background:linear-gradient(90deg,var(--blue),var(--cyan))"></div></div></div>
+      <div class="skill-row"><div class="skill-info"><span>Kubernetes (AKS)</span><span style="color:var(--cyan)">80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80" style="background:linear-gradient(90deg,var(--purple),var(--blue))"></div></div></div>
+      <div class="skill-row"><div class="skill-info"><span>Docker</span><span style="color:var(--cyan)">90%</span></div><div class="skill-bar"><div class="skill-fill" data-w="90" style="background:linear-gradient(90deg,var(--blue),#00d2ff)"></div></div></div>
+      <div class="skill-row"><div class="skill-info"><span>Azure ACR</span><span style="color:var(--cyan)">80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80" style="background:linear-gradient(90deg,#0089d6,var(--cyan))"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">💻 Development</div>
+      <div class="skill-row"><div class="skill-info"><span>React.js</span><span style="color:var(--cyan)">85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85" style="background:linear-gradient(90deg,var(--blue),var(--cyan))"></div></div></div>
+      <div class="skill-row"><div class="skill-info"><span>JavaScript</span><span style="color:var(--cyan)">80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80" style="background:linear-gradient(90deg,var(--orange),var(--green))"></div></div></div>
+      <div class="skill-row"><div class="skill-info"><span>Node.js</span><span style="color:var(--cyan)">72%</span></div><div class="skill-bar"><div class="skill-fill" data-w="72" style="background:linear-gradient(90deg,var(--green),#00d68f)"></div></div></div>
+      <div class="skill-row"><div class="skill-info"><span>Git</span><span style="color:var(--cyan)">82%</span></div><div class="skill-bar"><div class="skill-fill" data-w="82" style="background:linear-gradient(90deg,#f97316,var(--pink))"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">⚙️ Infra & Pipelines</div>
+      <div class="skill-row"><div class="skill-info"><span>YAML Pipelines</span><span style="color:var(--cyan)">78%</span></div><div class="skill-bar"><div class="skill-fill" data-w="78" style="background:linear-gradient(90deg,var(--purple),var(--pink))"></div></div></div>
+      <div class="skill-row"><div class="skill-info"><span>Linux/Bash</span><span style="color:var(--cyan)">75%</span></div><div class="skill-bar"><div class="skill-fill" data-w="75" style="background:linear-gradient(90deg,var(--muted),var(--text))"></div></div></div>
+      <div class="skill-row"><div class="skill-info"><span>Nginx</span><span style="color:var(--cyan)">70%</span></div><div class="skill-bar"><div class="skill-fill" data-w="70" style="background:linear-gradient(90deg,var(--green),var(--cyan))"></div></div></div>
+      <div class="skill-row"><div class="skill-info"><span>kubectl / K8s CLI</span><span style="color:var(--cyan)">78%</span></div><div class="skill-bar"><div class="skill-fill" data-w="78" style="background:linear-gradient(90deg,var(--blue),var(--purple))"></div></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ LIVE APP DEMO ══════════ -->
+<section id="liveapp">
+<div class="container">
+  <div class="sec-title">🌐 Live <span>App Demo</span></div>
+  <p class="sec-sub">React AI Quiz App — live at <a href="http://68.210.105.221" target="_blank" style="color:var(--cyan)">http://68.210.105.221</a> · Served via Nginx on AKS · 2 pod replicas</p>
+  <div class="app-preview">
+    <div class="browser-bar">
+      <div class="browser-dot" style="background:#ff5f57"></div>
+      <div class="browser-dot" style="background:#febc2e"></div>
+      <div class="browser-dot" style="background:#28c840"></div>
+      <div class="browser-url">http://68.210.105.221</div>
+      <span style="font-size:.75rem;color:var(--green)">🔴 LIVE on AKS</span>
+    </div>
+    <div class="quiz-demo">
+      <p style="font-family:'Syne',sans-serif;font-size:1.3rem;margin-bottom:1.5rem">🤖 AI Quiz App</p>
+      <div class="quiz-topic">
+        <span>📚</span>
+        <input type="text" value="Python" readonly>
+        <button onclick="startQuiz()" style="background:var(--cyan);color:#000;border:none;padding:8px 18px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.85rem">Start Quiz →</button>
+      </div>
+      <div class="quiz-questions" id="quizDemo">
+        <div class="quiz-q">
+          <div class="q-text">Q1: How do you start a function definition in Python?</div>
+          <div class="q-options">
+            <button class="q-opt" onclick="answer(this,'wrong')">function</button>
+            <button class="q-opt correct">def ✓</button>
+            <button class="q-opt" onclick="answer(this,'wrong')">func</button>
+            <button class="q-opt" onclick="answer(this,'wrong')">define</button>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <div class="q-text">Q2: Which is a mutable data type in Python?</div>
+          <div class="q-options">
+            <button class="q-opt correct">list ✓</button>
+            <button class="q-opt" onclick="answer(this,'wrong')">tuple</button>
+            <button class="q-opt" onclick="answer(this,'wrong')">string</button>
+            <button class="q-opt" onclick="answer(this,'wrong')">int</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;padding:1rem;background:rgba(16,185,129,0.1);border-radius:12px;border:1px solid rgba(16,185,129,0.3);display:inline-block">
+        <span style="font-size:1.2rem">🏆 Score: 4/5 = </span>
+        <span style="font-family:'Syne',sans-serif;font-size:1.5rem;color:var(--green);font-weight:800">80%</span>
+        <span style="font-size:.8rem;color:var(--muted);display:block;margin-top:.3rem">App fully functional on Azure Kubernetes Service</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════ SUMMARY ══════════ -->
+<section id="summary">
+<div class="container">
+  <div class="sec-title">🏆 Project <span>Summary</span></div>
+  <p class="sec-sub">Key achievements from the React Quiz App — AKS Deployment project</p>
+  <div class="summary-grid">
+    <div class="summary-card"><div class="summary-icon">☸️</div><div class="summary-val" style="color:var(--cyan)">AKS</div><div class="summary-key">Kubernetes v1.34.4 · Austria East</div></div>
+    <div class="summary-card"><div class="summary-icon">🐳</div><div class="summary-val" style="color:var(--blue)">~25MB</div><div class="summary-key">Docker image (multi-stage build)</div></div>
+    <div class="summary-card"><div class="summary-icon">🔄</div><div class="summary-val" style="color:var(--green)">4/4</div><div class="summary-key">Pipeline stages passed</div></div>
+    <div class="summary-card"><div class="summary-icon">⚡</div><div class="summary-val" style="color:var(--orange)">30s</div><div class="summary-key">Deploy stage duration</div></div>
+    <div class="summary-card"><div class="summary-icon">🌐</div><div class="summary-val" style="color:var(--purple)">2 Pods</div><div class="summary-key">Running · 0 restarts</div></div>
+    <div class="summary-card"><div class="summary-icon">🏆</div><div class="summary-val" style="color:var(--green)">80%</div><div class="summary-key">Quiz score on live app</div></div>
+  </div>
+
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;margin-top:2rem;text-align:center">
+    <div style="font-family:'Syne',sans-serif;font-size:1.4rem;margin-bottom:1rem">🎯 Key Learnings</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center">
+      <span class="tag" style="background:rgba(59,130,246,0.1);color:var(--blue);font-size:.8rem;padding:6px 14px">Branch policies protect production</span>
+      <span class="tag" style="background:rgba(16,185,129,0.1);color:var(--green);font-size:.8rem;padding:6px 14px">cluster-admin ON in aks-conn</span>
+      <span class="tag" style="background:rgba(139,92,246,0.1);color:var(--purple);font-size:.8rem;padding:6px 14px">ACR attached before pipeline</span>
+      <span class="tag" style="background:rgba(245,158,11,0.1);color:var(--orange);font-size:.8rem;padding:6px 14px">UseNode@1 not NodeTool@0</span>
+      <span class="tag" style="background:rgba(6,182,212,0.1);color:var(--cyan);font-size:.8rem;padding:6px 14px">Multi-stage Docker = 400MB → 25MB</span>
+      <span class="tag" style="background:rgba(236,72,153,0.1);color:var(--pink);font-size:.8rem;padding:6px 14px">Squash merge = clean main history</span>
+      <span class="tag" style="background:rgba(16,185,129,0.1);color:var(--green);font-size:.8rem;padding:6px 14px">test script must be in package.json</span>
+      <span class="tag" style="background:rgba(59,130,246,0.1);color:var(--blue);font-size:.8rem;padding:6px 14px">Self-hosted agent caches Docker layers</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="margin-bottom:.5rem;font-family:'Syne',sans-serif;font-size:1rem;color:var(--text)">Shakali Nikhil · Employee ID: 2473993</div>
+  <div>Cognizant Technology Solutions · Intern · May 2026</div>
+  <div style="margin-top:.5rem">
+    <a href="https://github.com/snikhil1729836" target="_blank">GitHub</a> &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/nikhil-shakali-28b801329/" target="_blank">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="http://68.210.105.221" target="_blank">Live App</a>
+  </div>
+  <div style="margin-top:.5rem;font-size:.75rem">dev.azure.com/22311a05l4 · React--Quiz-App · http://68.210.105.221</div>
+</footer>
+
+<script>
+// Stars
+const starsEl = document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*2+1;
+  s.style.cssText=`width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*4}s`;
+  starsEl.appendChild(s);
+}
+
+// Smooth scroll
+function scrollTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+// Step toggle
+function toggleStep(card){
+  const wasExpanded=card.classList.contains('expanded');
+  document.querySelectorAll('.step-card').forEach(c=>c.classList.remove('expanded'));
+  if(!wasExpanded)card.classList.add('expanded');
+}
+
+// Quiz answer
+function answer(btn,type){
+  if(btn.classList.contains('correct')||btn.classList.contains('wrong'))return;
+  btn.classList.add(type);
+}
+
+// Intersection observer for animations
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // skill bars
+      e.target.querySelectorAll('.skill-fill').forEach(f=>{
+        f.style.width=f.dataset.w+'%';
+      });
+      // tech level bars
+      e.target.querySelectorAll('.tech-level-fill').forEach(f=>{
+        const card=f.closest('.tech-card');
+        if(card)f.style.width=card.dataset.level+'%';
+      });
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.journey-stop,.step-item,.skill-group,.tech-card,.summary-card').forEach(el=>{
+  observer.observe(el);
+});
+
+// road progress
+const roadObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.getElementById('roadProgress').style.height='100%';
+    }
+  });
+},{threshold:0.1});
+const roadEl=document.getElementById('journey');
+if(roadEl)roadObs.observe(roadEl);
+
+// stagger step items
+document.querySelectorAll('.step-item').forEach((el,i)=>{
+  el.style.transitionDelay=i*0.08+'s';
+});
+
+// Auto expand first step
+setTimeout(()=>{
+  const first=document.querySelector('.step-card');
+  if(first)first.classList.add('expanded');
+},800);
+</script>
+</body>
+</html>
